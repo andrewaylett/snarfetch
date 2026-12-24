@@ -15,9 +15,9 @@
  */
 
 import { SelfThrottle } from 'self-throttle';
-import { Headers, RequestInfo, RequestInit, Response } from 'node-fetch';
+import { Headers, RequestInit, Response } from 'node-fetch';
 
-import { Bytes, Fetch, SnarfetchOptions } from './options.js';
+import { Bytes, Fetch, FetchInput, SnarfetchOptions } from './options.js';
 import { CacheRules, extractCacheRules } from './cache-rules.js';
 import { Instant } from './temporal.js';
 import { GcMap } from './gcmap.js';
@@ -170,7 +170,7 @@ export class Target {
         this.#now = options.now;
     }
 
-    async fetch(url: RequestInfo, init?: RequestInit): Promise<Response> {
+    async fetch(url: FetchInput, init?: RequestInit): Promise<Response> {
         const { pathname, search } = extractTargetURL(url);
         const requestStart = this.#now();
         const cacheKey: Location = `${pathname}${search}`;
@@ -277,7 +277,10 @@ export class Target {
     }
 }
 
-const extractTargetURL = (source: RequestInfo): URL => {
+const extractTargetURL = (source: FetchInput): URL => {
+    if (source instanceof URL) {
+        return source;
+    }
     if (typeof source === 'string') {
         return new URL(source);
     }
@@ -286,7 +289,7 @@ const extractTargetURL = (source: RequestInfo): URL => {
 
 export type TargetKey = `${string}:${string}`;
 
-export const extractTargetKey = (source: RequestInfo): TargetKey => {
+export const extractTargetKey = (source: FetchInput): TargetKey => {
     const { host, port } = extractTargetURL(source);
     return `${host}:${port}`;
 };

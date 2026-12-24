@@ -20,6 +20,9 @@ import { SelfThrottle } from 'self-throttle';
 import { Duration, Instant, Now } from './temporal.js';
 
 export type Fetch = typeof nodeFetch;
+// node-fetch widened this to accept URLs in a patch release, so follow whatever
+// the installed version takes.
+export type FetchInput = Parameters<Fetch>[0];
 
 type BytesParams = {
     gigabytes?: number;

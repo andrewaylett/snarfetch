@@ -15,12 +15,17 @@
  */
 
 import { lookupGlobalInstance } from './global.js';
-import { Fetch, SNARFETCH_DEFAULTS, SnarfetchOptions } from './options.js';
+import {
+    Fetch,
+    FetchInput,
+    SNARFETCH_DEFAULTS,
+    SnarfetchOptions,
+} from './options.js';
 import { extractTargetKey, Target, TargetKey } from './target.js';
 import { Instant } from './temporal.js';
 import { sortByKey } from './gcmap.js';
 
-import type { RequestInfo, RequestInit } from 'node-fetch';
+import type { RequestInit } from 'node-fetch';
 
 function* mapGenerator<I, O>(
     input: Iterable<I>,
@@ -46,13 +51,13 @@ export class Snarfetch {
         this.#nextGc = this.#options.now();
     }
 
-    fetch(url: RequestInfo, init?: RequestInit) {
+    fetch(url: FetchInput, init?: RequestInit) {
         this.#maybeGc();
         const target = this.#getTarget(url);
         return target.fetch(url, init);
     }
 
-    #getTarget(url: RequestInfo): Target {
+    #getTarget(url: FetchInput): Target {
         const key = extractTargetKey(url);
         const target: Target | undefined = this.#targets.get(key);
         if (target) {
@@ -118,7 +123,7 @@ export class Snarfetch {
     }
 }
 
-const fetch: Fetch = (url: RequestInfo, init?: RequestInit) => {
+const fetch: Fetch = (url: FetchInput, init?: RequestInit) => {
     return lookupGlobalInstance().fetch(url, init);
 };
 

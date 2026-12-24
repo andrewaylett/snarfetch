@@ -22,7 +22,7 @@ import { expect } from './expect/index.js';
 
 import type nodeFetch from 'node-fetch';
 
-import { Fetch } from '#options';
+import { Fetch, FetchInput } from '#options';
 import { Instant } from '#temporal';
 
 const nextTick = () =>
@@ -170,6 +170,26 @@ describe('Indeterminate cache', () => {
         // The second should have the same result as the first
         await expect(firstPromise).resolves.toSuccessfullyReturn('1');
         await expect(firstPromise).resolves.toBeCacheMiss();
+        await expect(secondPromise).resolves.toSuccessfullyReturn('1');
+        await expect(secondPromise).resolves.toBeCached();
+    });
+
+    it('A URL object and its string form share a cache entry', async () => {
+        const url = 'https://example.com/one';
+        let returnId = 0;
+        const fetch: Fetch = (async () => {
+            const id = ++returnId;
+            return new Response(`${id}`);
+        }) as unknown as Fetch;
+
+        const context = new Snarfetch({ fetch });
+
+        const firstPromise = context.fetch(
+            new URL(url) as unknown as FetchInput,
+        );
+        const secondPromise = context.fetch(url);
+
+        await expect(firstPromise).resolves.toSuccessfullyReturn('1');
         await expect(secondPromise).resolves.toSuccessfullyReturn('1');
         await expect(secondPromise).resolves.toBeCached();
     });
