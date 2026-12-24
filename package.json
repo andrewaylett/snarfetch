@@ -43,7 +43,7 @@
     "trailingComma": "all"
   },
   "devDependencies": {
-    "@tsconfig/node16": "1.0.3",
+    "@tsconfig/node16": "1.0.4",
     "@types/eslint": "8.37.0",
     "@types/glob": "8.1.0",
     "@types/jest": "29.5.1",
