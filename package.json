@@ -47,7 +47,7 @@
     "@types/eslint": "8.56.12",
     "@types/glob": "8.1.0",
     "@types/jest": "29.5.14",
-    "@types/node": "18.16.4",
+    "@types/node": "18.19.130",
     "@types/semver": "7.3.13",
     "@typescript-eslint/eslint-plugin": "5.62.0",
     "downgrade-build": "1.0.0",
