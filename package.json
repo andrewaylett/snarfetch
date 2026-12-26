@@ -48,7 +48,7 @@
     "@types/glob": "8.1.0",
     "@types/jest": "29.5.14",
     "@types/node": "18.19.130",
-    "@types/semver": "7.3.13",
+    "@types/semver": "7.8.0",
     "@typescript-eslint/eslint-plugin": "5.62.0",
     "downgrade-build": "1.0.0",
     "eslint": "8.57.1",
@@ -61,7 +61,7 @@
     "prepackage-checks": "0.1.2",
     "prettier": "2.8.8",
     "self-throttle": "0.3.1",
-    "semver": "7.5.0",
+    "semver": "7.8.6",
     "typescript": "5.0.4"
   },
   "peerDependencies": {
