@@ -15,12 +15,10 @@
  */
 
 import { jest, describe, it } from '@jest/globals';
-import { Response } from 'node-fetch';
+import { Response, type default as nodeFetch } from 'node-fetch';
 import { Snarfetch } from 'snarfetch';
 
 import { expect } from './expect/index.js';
-
-import type nodeFetch from 'node-fetch';
 
 import { Fetch, FetchInput } from '#options';
 import { Instant } from '#temporal';

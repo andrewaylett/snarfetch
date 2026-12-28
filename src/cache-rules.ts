@@ -20,7 +20,7 @@ import { Duration, Instant } from './temporal.js';
 
 // Ref https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cache-Control
 
-export type CacheRuleParameters = {
+export interface CacheRuleParameters {
     maxAge: Duration;
     sMaxAge: Duration;
     noCache: boolean;
@@ -35,7 +35,7 @@ export type CacheRuleParameters = {
     staleWhileRevalidate: Duration;
     staleIfError: Duration;
     ageBase: Instant;
-};
+}
 
 export class CacheRules {
     readonly params: CacheRuleParameters;

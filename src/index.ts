@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+import { type RequestInit } from 'node-fetch';
+
 import { lookupGlobalInstance } from './global.js';
 import {
     Fetch,
@@ -24,8 +26,6 @@ import {
 import { extractTargetKey, Target, TargetKey } from './target.js';
 import { Instant } from './temporal.js';
 import { sortByKey } from './gcmap.js';
-
-import type { RequestInit } from 'node-fetch';
 
 function* mapGenerator<I, O>(
     input: Iterable<I>,
@@ -41,7 +41,7 @@ export const Generators = {
 };
 
 export class Snarfetch {
-    readonly #targets: Map<TargetKey, Target> = new Map();
+    readonly #targets = new Map<TargetKey, Target>();
     readonly #options: Required<SnarfetchOptions>;
     #nextGc: Instant;
     #gcInProgress = false;

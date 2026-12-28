@@ -36,7 +36,7 @@ describe('Sort by key', () => {
     });
 
     it('sorts by sub-value', () => {
-        const input: Array<[number, number]> = [
+        const input: [number, number][] = [
             [4, 0],
             [2, 1],
             [7, 2],
@@ -92,7 +92,7 @@ describe('Garbage collection', () => {
     );
 
     it('Prefers to remove older entries', async () => {
-        const input: Array<[number, number]> = [
+        const input: [number, number][] = [
             [0, 2], // Will not be evicted, even when after an over-limit entry
             [1, 4],
             [2, 0], // the earliest, also takes us over the weight limit

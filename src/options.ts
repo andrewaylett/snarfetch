@@ -24,12 +24,12 @@ export type Fetch = typeof nodeFetch;
 // the installed version takes.
 export type FetchInput = Parameters<Fetch>[0];
 
-type BytesParams = {
+interface BytesParams {
     gigabytes?: number;
     megabytes?: number;
     kilobytes?: number;
     bytes?: number;
-};
+}
 
 export class Bytes {
     readonly bytes: number;
@@ -46,14 +46,14 @@ export class Bytes {
     }
 }
 
-export type SnarfetchOptions = {
+export interface SnarfetchOptions {
     fetch?: Fetch;
     throttle?: new () => SelfThrottle;
     gcInterval?: Duration;
     maximumStorageBytes?: Bytes;
     maximumStoragePerTargetBytes?: Bytes;
     now?: () => Instant;
-};
+}
 
 export const SNARFETCH_DEFAULTS: Required<SnarfetchOptions> = {
     fetch: nodeFetch,
