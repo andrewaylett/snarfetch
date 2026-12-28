@@ -158,10 +158,10 @@ class Fail implements LocationCacheStatus {
 export class Target {
     readonly #throttle: SelfThrottle;
     readonly #fetch: Fetch;
-    readonly #known: GcMap<Location, LocationCacheStatus> = new GcMap();
+    readonly #known = new GcMap<Location, LocationCacheStatus>();
     readonly #now: () => Instant;
     #weightLimit: Bytes;
-    #pendingGcResolves: Array<(n: number) => void> = [];
+    #pendingGcResolves: ((n: number) => void)[] = [];
 
     constructor(options: Required<SnarfetchOptions>) {
         this.#throttle = new options.throttle();
