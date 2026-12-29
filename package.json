@@ -45,7 +45,7 @@
   "devDependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
     "@eslint/eslintrc": "3.3.7",
-    "@eslint/js": "9.39.5",
+    "@eslint/js": "10.0.1",
     "@jest/globals": "29.7.0",
     "@tsconfig/node24": "24.0.6",
     "@types/glob": "9.0.0",
@@ -56,7 +56,7 @@
     "@typescript-eslint/parser": "8.77.0",
     "@typescript-eslint/utils": "8.77.0",
     "downgrade-build": "1.0.0",
-    "eslint": "9.39.5",
+    "eslint": "10.17.0",
     "eslint-config-andrewaylett": "7.0.0",
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-import": "2.32.0",
